@@ -55,8 +55,7 @@ cases/
     schemas/                  nicu_prior_objects.json + truth_card_SEALED.json
 figures/                    figure generators for the manuscript
 sketches/                   hand-drawn hypothesis-sketch generators (SVG)
-preregistration/            frozen Ni-Cu pre-registration (incl. amendment A1)
-results/                    verbatim run outputs behind each claim
+preregistration/            frozen Ni-Cu pre-registration
 paper/                      reference preprint PDF
 DATA.md                     external data dependencies (not redistributed here)
 ```

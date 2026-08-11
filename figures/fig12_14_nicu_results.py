@@ -82,24 +82,3 @@ ax2.yaxis.labelpad = 6
 cbar(fig, im, ax2, 'fraction surviving', shrink=0.9)
 panel_label(ax2, '(b)', dx=-0.30)
 save(fig, 'fig13_stage1_rotation')
-
-# ======================== Fig 14 — negative control ========================
-d = json.load(open(f'{N}/nicu_negative_control.json'))
-P = np.array([[min(r['p'][c]) for c in CL] for r in d['runs']])
-surv = np.array([[not r['falsified'][c] for c in CL] for r in d['runs']])
-fig, ax = plt.subplots(figsize=(W15, 2.2))
-im = ax.imshow(P, cmap=SEQ_W.reversed(), vmin=0, vmax=0.10)
-for i in range(5):
-    for j in range(5):
-        ax.text(j, i, f'{P[i,j]:.3f}', ha='center', va='center', fontsize=6.8,
-                color=INK if P[i, j] > 0.03 else 'white')
-        if surv[i, j]:
-            ax.add_patch(plt.Rectangle((j - .5, i - .5), 1, 1, fill=False, ec=ACC, lw=1.4))
-ax.set_xticks(range(5)); ax.set_xticklabels(LBL, rotation=25, ha='right')
-ax.set_yticks(range(5)); ax.set_yticklabels([f"seed {r['scene_seed']}" for r in d['runs']])
-ax.set_xlabel('hypothesis tested')
-for s in ax.spines.values():
-    s.set_visible(True); s.set_linewidth(0.7)
-ax.tick_params(length=0)
-cbar(fig, im, ax, r'min($p_{\mathrm{SD}}$, $p_{\mathrm{OD}}$)', shrink=0.9)
-save(fig, 'fig14_negative_control')
