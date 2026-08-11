@@ -1,0 +1,11 @@
+{
+  "note": "Per-facies resistivity priors (ohm-m), literature-flagged Danish hydrogeophysics values; LOCK before EM verdicts. Log-uniform ranges. PREQ split not modelled at rung 1: PREQ -> conductive Palaeogene clay marker (the resistive-window contrast that makes valleys EM-visible).",
+  "source": "standard Danish SkyTEM interpretation ranges (e.g. Jørgensen et al. 2003; Auken et al.; GEUS practice)",
+  "facies_ohm_m": {
+    "TILL":    {"lo": 25,  "hi": 60,  "dist": "LU"},
+    "MW_SAND": {"lo": 60,  "hi": 200, "dist": "LU"},
+    "GL_CLAY": {"lo": 8,   "hi": 30,  "dist": "LU"},
+    "PREQ":    {"lo": 2,   "hi": 12,  "dist": "LU", "role": "conductive Palaeogene clay marker; the regional conductor a resistive valley incises"}
+  },
+  "air_ohm_m": 2e14
+}

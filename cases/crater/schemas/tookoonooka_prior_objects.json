@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "title": "Tookoonooka impact structure — object + prior spec for a 3-D object prior + gravity/magnetic falsification",
+    "scope": "One deeply buried structure, THREE competing readings: impact ~55-66 km, a larger impact 'complex', and a non-impact basement arch. Shared object vocabulary; each hypothesis is a configuration + prior weight.",
+    "purpose": "Sketch -> 3-D object prior -> prior-predictive gravity/magnetics -> calibrated falsification (SD + OD), in the vein of the TKC/DO-27 and Woodleigh packages.",
+    "setting": "Eromanga Basin, SW Queensland (Bulloo Shire). Early Cretaceous (~112-133 Ma) marine-target impact; deeply buried beneath post-impact Cretaceous sediments. Discovered on petroleum seismic; shocked quartz in drill core confirms impact (Bron & Gostin 2012).",
+    "coordinate_frame": {
+      "origin": "surface projection of the structure centre; approx 27.1 S, 142.8 E (CONFIRM exact centroid from seismic)",
+      "axes": "x = radial distance (km), z = depth positive DOWN (km); z=0 at present surface",
+      "section": "vertical DIAMETER section through the centre; half-width 40 km, depth 6 km; structure ~axisymmetric",
+      "note": "impact horizon (Cadna-owie / top pre-impact) sits ~1-2 km down; deformation is buried and expressed in gravity + seismic."
+    },
+    "units": {"length": "km", "density": "g/cc", "susceptibility": "SI", "gravity": "mGal", "angle": "deg"},
+    "distribution_keys": {"U": "uniform(min,max)", "LU": "log-uniform(min,max)", "N": "normal(mean,sd)"},
+    "provenance": [
+      "Gostin & Therriault 1997, Meteoritics & Planet. Sci. 32: Tookoonooka, a large buried Early Cretaceous impact structure (~55 km)",
+      "Bron & Gostin 2012, MAPS: the Tookoonooka marine impact horizon — shocked quartz / ejecta confirmation",
+      "Bron 2012 (PhD, Univ. Adelaide): the Tookoonooka Complex, impact origin + implications",
+      "Glikson et al.: Talundilly (~84 km) — proposed Early Cretaceous impact cluster",
+      "Physical properties: FIRST-PASS values for an Eromanga/Cooper Basin sedimentary target — refine against petroleum well logs"
+    ]
+  },
+
+  "shared_objects": {
+    "cover_post_impact": {
+      "type": "layer",
+      "role": "post-impact Eromanga Basin sediments (Winton, Mackunda, ...) burying the structure",
+      "z_top": 0.0,
+      "z_bottom": {"dist": "U", "min": 1.0, "max": 2.0, "note": "impact horizon buried ~1-2 km; sets the DC/regional level"},
+      "density": {"dist": "N", "mean": 2.25, "sd": 0.08},
+      "susceptibility": {"dist": "LU", "min": 0.0001, "max": 0.001}
+    },
+    "basin_target": {
+      "type": "layered_target",
+      "role": "pre/syn-impact target: lower Eromanga + Cooper Basin (Permo-Carboniferous) sediments",
+      "z_range_km": [1.5, 4.5],
+      "density": {"dist": "N", "mean": 2.48, "sd": 0.10, "note": "sedimentary target -> only modest density contrast; gravity signal comes from STRUCTURE, not lithology"}
+    },
+    "basement": {
+      "type": "halfspace_deep",
+      "role": "Warburton Basin / Precambrian crystalline basement",
+      "z_top": {"dist": "U", "min": 4.0, "max": 5.0},
+      "density": {"dist": "N", "mean": 2.67, "sd": 0.04},
+      "susceptibility": {"dist": "LU", "min": 0.001, "max": 0.02, "note": "the only strongly magnetic unit -> central uplift of basement gives a subtle central magnetic anomaly"}
+    },
+    "central_uplift": {
+      "type": "structural_uplift",
+      "role": "uplifted deeper (denser) target + basement — the CENTRAL GRAVITY HIGH",
+      "diameter": {"dist": "U", "min": 10, "max": 20, "note": "overridden per hypothesis"},
+      "apex_depth": {"dist": "U", "min": 1.2, "max": 2.5},
+      "density_contrast": {"dist": "N", "mean": 0.10, "sd": 0.04, "note": "denser deep rock brought up"},
+      "susceptibility": {"dist": "LU", "min": 0.002, "max": 0.02}
+    },
+    "annular_trough": {
+      "type": "ring_syncline",
+      "role": "brecciated / structurally-thickened annular low-density collar — the ANNULAR GRAVITY LOW",
+      "inner_radius": {"dist": "U", "min": 8, "max": 15},
+      "outer_radius": {"dist": "U", "min": 25, "max": 65, "note": "OVERRIDDEN per hypothesis — sets the diameter"},
+      "density_contrast": {"dist": "N", "mean": -0.10, "sd": 0.04}
+    },
+    "rim": {
+      "type": "ring_ridge",
+      "role": "structural rim uplift at the crater edge (subtle)",
+      "radius": {"dist": "U", "min": 25, "max": 65, "note": "tied to outer_radius per hypothesis"},
+      "density_contrast": {"dist": "N", "mean": 0.05, "sd": 0.03},
+      "existence_probability": 0.5
+    }
+  },
+
+  "hypotheses": {
+    "H1_impact_55": {
+      "label": "Impact, ~55-66 km complex crater (Gostin/Bron)",
+      "prior_weight": 0.50,
+      "objects_on": ["cover_post_impact","basin_target","basement","central_uplift","annular_trough","rim"],
+      "overrides": {
+        "central_uplift.diameter": {"dist": "U", "min": 12, "max": 20},
+        "annular_trough.outer_radius": {"dist": "U", "min": 27, "max": 33, "note": "rim ~55-66 km diameter"},
+        "rim.radius": {"dist": "U", "min": 27, "max": 33},
+        "rim.existence_probability": 0.7
+      },
+      "gravity_prediction": "central high + annular low + rim, all within ~33 km radius",
+      "status": "FAVOURED — the drilled, shocked-quartz-confirmed interpretation"
+    },
+    "H2_complex_large": {
+      "label": "Larger 'Tookoonooka Complex' (~100-130 km) / coupled system",
+      "prior_weight": 0.20,
+      "objects_on": ["cover_post_impact","basin_target","basement","central_uplift","annular_trough","rim"],
+      "overrides": {
+        "central_uplift.diameter": {"dist": "U", "min": 18, "max": 28},
+        "annular_trough.inner_radius": {"dist": "U", "min": 10, "max": 16},
+        "annular_trough.outer_radius": {"dist": "U", "min": 50, "max": 65, "note": "rim ~100-130 km"},
+        "rim.radius": {"dist": "U", "min": 50, "max": 65},
+        "rim.existence_probability": 0.6
+      },
+      "gravity_prediction": "central high + inner ring + broad annular low out to ~60 km radius",
+      "status": "the size-up reading; test whether the gravity requires structure beyond ~33 km"
+    },
+    "H3_nonimpact_arch": {
+      "label": "Non-impact basement arch / tectonic dome (the null foil)",
+      "prior_weight": 0.30,
+      "objects_on": ["cover_post_impact","basin_target","basement","central_uplift"],
+      "overrides": {
+        "central_uplift.diameter": {"dist": "U", "min": 25, "max": 45, "note": "a broad, smooth basement up-warp — NO annular low, NO rim"},
+        "central_uplift.density_contrast": {"dist": "N", "mean": 0.06, "sd": 0.03},
+        "annular_trough.outer_radius": {"dist": "U", "min": 0, "max": 0},
+        "rim.existence_probability": 0.0
+      },
+      "gravity_prediction": "a SINGLE broad anomaly, no concentric rings",
+      "status": "REFUTED at the deposit by shocked quartz, but retained as the statistical NULL: does the gravity REQUIRE a crater, or could a smooth arch explain it?"
+    }
+  },
+
+  "the_test_idea": {
+    "primary_data": "GRAVITY — the concentric ring pattern (central high + annular low + rim) vs a single smooth arch is the discriminator; and the outer radius sets the diameter (H1 vs H2). Magnetics is weak (sedimentary target) -> secondary.",
+    "independent_constraint": "open petroleum SEISMIC (QDEX) images the central uplift and ring faults directly -> a natural cross-check / joint dataset",
+    "forward": "point-mass / prism per cell for gz on the real station grid; point-dipole for TMI (induced)",
+    "falsification": "SD (robust Mahalanobis in the prior PCA subspace, empirically calibrated) + OD (orthogonal / reconstruction distance) — reuse the TKC fals_core",
+    "what_the_data_adjudicates": "(1) crater vs arch (reject H3?), (2) the DIAMETER (H1 ~55 vs H2 ~120). The mapped orthogonal residual vs radius shows where each prior fails.",
+    "why_a_real_test": "buried and drilled only at points -> the plan-view extent is geophysics-inferred and the 'complex' size is genuinely open"
+  },
+
+  "data_sources": {
+    "gravity": "GSQ Open Data Portal (direct download): https://geoscience.data.qld.gov.au/data/gravity/ ; Queensland gravity stations via https://www.data.qld.gov.au ; plus Geoscience Australia national gravity grid",
+    "magnetics": "GSQ Open Data Portal (airborne magnetic) + Geoscience Australia national TMI grid (Magnetic Anomaly Map of Australia 7th ed 2020)",
+    "seismic": "QDEX Data (Queensland petroleum open-file 2-D seismic) over the Eromanga Basin — images the buried structure directly",
+    "national": "Geoscience Australia — national gravity + magnetic grids and web services (geoscience.gov.au/web-services)"
+  },
+
+  "caveats": [
+    "Sedimentary target -> density contrasts are STRUCTURAL (uplift/thickening), not lithologic; the gravity signal is geometry, so forward modelling must honour the uplift/ring relief, not just a density body.",
+    "Magnetics is weak (no large melt sheet in a sedimentary target); treat as a secondary discriminant.",
+    "Deep burial (1-2 km) attenuates and broadens the anomaly -> depth-to-structure is a key pinned prior; remove a regional trend first.",
+    "H2 'complex' overlaps the Talundilly / impact-cluster question — keep the section local to Tookoonooka unless explicitly testing the coupled system.",
+    "prior_weights: H1 favoured (drilled + shocked quartz); H3 retained as the null the field must reject; reset and let the test speak."
+  ]
+}

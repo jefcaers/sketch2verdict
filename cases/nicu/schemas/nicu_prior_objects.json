@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "Ni-Cu magmatic sulphide SYNTHETIC case — five intrusion topology classes from Barnes, Cruden, Arndt & Saumur (2016, Ore Geol. Rev. 76, 296-316)",
+    "purpose": "The VALIDATION case. Synthetic truth (drawn from ONE class, quarantined) means known answers: the staged workflow's error rates (type-I/II), the identifiability screen's calibration, and the guidelines' no-silent-failure property can be MEASURED, not argued. Complements the field cases (craters, Egebjerg) where truth is unknown.",
+    "why_ni_cu": "The literature supplies the hypothesis set ready-drawn (Barnes et al. 2016 Fig. 5A-E + Fig. 4): five characteristic geometries of mineralised mafic-ultramafic intrusions, differing in TOPOLOGY and in WHERE sulphide accumulates - relations, not parameters. And massive sulphide is the multi-physics target par excellence: dense (~4.2-4.6 g/cc), highly conductive (10^3-10^5 S/m), magnetic (pyrrhotite). Gravity, magnetics and EM see DIFFERENT aspects of the same geometry.",
+    "sketch_sources": "Fig. 5A Noril'sk/Nkomati chonolith-sill (after Naldrett 2004) · Fig. 5B Nebo-Babel/Limoeiro tubular chonolith · Fig. 5C Expo-Savannah blade-shaped dyke · Fig. 5D,E Eagle/Kalatongke tube-funnel · Fig. 4 Voisey's Bay Discovery Hill staircase dyke (after Saumur et al. 2015). Ore-zonation vocabulary: massive -> semi-massive/matrix -> disseminated (Fig. 5 legends); downward footwall injection (Fig. 7).",
+    "coordinate_frame": {"x_m": [0, 4000], "y_m": [0, 4000], "z": "depth positive down, 0-1500 m; intrusion emplaced in layered country rock under thin cover"},
+    "distribution_keys": {"U": "uniform(min,max)", "N": "normal(mean,sd)", "LU": "log-uniform"},
+    "provenance_flags": ["literature (Barnes et al. 2016 + refs therein)", "assumption", "design (synthetic-case choice)"]
+  },
+
+  "shared_objects": {
+    "country_rock": {"role": "layered host (gneiss/sediments), gently dipping", "density_gcc": {"dist": "N", "mean": 2.70, "sd": 0.05, "flag": "literature"}, "susceptibility_SI": {"dist": "LU", "min": 1e-4, "max": 5e-3}, "conductivity_Sm": {"dist": "LU", "min": 1e-4, "max": 1e-2}},
+    "cover": {"role": "overburden slab", "thickness_m": {"dist": "U", "min": 20, "max": 60, "flag": "design"}},
+    "intrusion_silicate": {"role": "gabbro/gabbronorite (+ peridotite keel facies in blade class)", "density_gcc": {"dist": "N", "mean": 2.95, "sd": 0.05, "flag": "literature"}, "susceptibility_SI": {"dist": "LU", "min": 5e-3, "max": 5e-2}, "peridotite_density_gcc": {"dist": "N", "mean": 3.20, "sd": 0.06}},
+    "ore_zonation_shells": {
+      "role": "nested shells INSIDE the sulphide accumulation site (relation: massive CONTAINED-IN matrix CONTAINED-IN disseminated) - the Fig. 5D/E vocabulary",
+      "massive": {"density_gcc": {"dist": "N", "mean": 4.40, "sd": 0.15, "flag": "literature"}, "conductivity_Sm": {"dist": "LU", "min": 1e3, "max": 1e5}, "susceptibility_SI": {"dist": "LU", "min": 5e-2, "max": 5e-1, "note": "pyrrhotite-dominated"}},
+      "matrix_net": {"density_gcc": {"dist": "N", "mean": 3.55, "sd": 0.15}, "conductivity_Sm": {"dist": "LU", "min": 1e1, "max": 1e3}},
+      "disseminated": {"density_gcc": {"dist": "N", "mean": 3.10, "sd": 0.08}, "conductivity_Sm": {"dist": "LU", "min": 1e-1, "max": 1e1}}
+    },
+    "footwall_injection": {"role": "optional downward sulphide veins into footwall (Fig. 7)", "existence_probability": 0.3, "reach_m": {"dist": "U", "min": 10, "max": 60}, "flag": "literature"}
+  },
+
+  "hypotheses": {
+    "H1_chonolith_sill": {
+      "label": "Noril'sk/Nkomati type - elongate chonolith SILL",
+      "source_sketch": "Fig. 5A",
+      "geometry": "subhorizontal ribbon sill, length U(1500,3000) m, width U(400,900), thickness U(100,250); gentle plunge U(0,8) deg",
+      "sulphide_relation": "massive sheet CONFORMABLE at sill BASE (+ disseminated above; Cu-PGE breccia at margins)",
+      "predicted_signatures": "gravity: elongate low-amplitude high with basal-sheet excess; mag: ribbon anomaly; EM: large flat-lying conductor plate (excellent airborne target)"
+    },
+    "H2_tubular_chonolith": {
+      "label": "Nebo-Babel/Limoeiro type - TUBULAR chonolith",
+      "source_sketch": "Fig. 5B",
+      "geometry": "subhorizontal tube, length U(1500,3000), cross-section ellipse a U(150,400) x b U(100,250); gentle plunge",
+      "sulphide_relation": "mineralised shell at TUBE FLOOR (basal arc), continuous along tube",
+      "predicted_signatures": "gravity: narrow linear high; mag: pipe-like linear; EM: ribbon conductor at tube base - plunge direction from anomaly asymmetry"
+    },
+    "H3_blade_dyke": {
+      "label": "Expo-Savannah type - BLADE-shaped dyke",
+      "source_sketch": "Fig. 5C",
+      "geometry": "subvertical blade, strike length U(800,2000), height U(500,1200), thickness U(50,150); ultramafic (peridotite) cumulates at bottom edge",
+      "sulphide_relation": "massive sulphide (+breccia) in the basal KEEL at the bottom termination",
+      "predicted_signatures": "gravity: sharp narrow high, steep gradients; mag: strong linear; EM: deep small keel conductor - HARD for surface EM (depth test)"
+    },
+    "H4_tube_funnel": {
+      "label": "Eagle/Kalatongke type - tube/FUNNEL transition",
+      "source_sketch": "Fig. 5D,E",
+      "geometry": "funnel widening upward from a narrow throat; top radius U(300,700), throat radius U(60,150), depth extent U(400,900)",
+      "sulphide_relation": "nested shells in the THROAT: semi-massive core CONTAINED-IN matrix CONTAINED-IN disseminated halo (the Fig. 5D/E zonation)",
+      "predicted_signatures": "gravity: compact sub-circular high; mag: bullseye; EM: compact strong conductor at depth of throat"
+    },
+    "H5_staircase_dyke": {
+      "label": "Voisey's Bay Discovery Hill type - structurally controlled STAIRCASE dyke",
+      "source_sketch": "Fig. 4",
+      "geometry": "dyke refracted through pre-existing fracture/foliation network: steep segments joined by gently dipping JOGS; jogs thermo-mechanically widened U(2,4)x",
+      "sulphide_relation": "massive sulphide + breccia localised IN THE WIDENED JOG (not at the deepest point!) - the structural-control relation",
+      "predicted_signatures": "gravity: offset compact high not centred on the dyke trace; mag: kinked linear; EM: compact conductor at jog depth, laterally offset - the class where SULPHIDE SITE is decoupled from intrusion outline"
+    }
+  },
+
+  "relations_vocabulary": ["ACCUMULATES-AT(sulphide, base|floor|keel|throat|jog)", "CONTAINED-IN (zonation shells, nested)", "CONFORMABLE-WITH vs CROSSCUTS (sill vs dyke vs country layering)", "WIDENED-BY (jog, thermo-mechanical erosion)", "INJECTS-DOWNWARD (sulphide, footwall; optional)"],
+
+  "synthetic_design": {
+    "truth": "ONE realization drawn from ONE class (choice + seed recorded in a QUARANTINED truth card, Gabbs-style; opened only after verdicts)",
+    "data": "gravity grid 100 m spacing (noise 0.05 mGal); TMI aeromag 200 m lines (noise 2 nT); ground/airborne TEM at 200 m stations (moment-normalised, 5 percent + floor noise). All forwards by standard proven operators (prism gravity/mag; plate/1-D EM at rung 1).",
+    "staged_workflow": "Stage 0 identifiability screen FIRST (which class pairs does each instrument separate? - prior-predictive, N>=100); Stage 1 falsification on powered axes (alpha=0.025, N>=100); Stage 2 undecidability certificates for blind pairs. REPEAT over multiple truths/seeds to MEASURE type-I/II error rates - the validation deliverable no field case can give.",
+    "validation_hooks": ["negative control: insufficient sketch must be rejected loudly", "extraction invariance: N LLM parses of the same page -> same verdicts", "representation invariance: re-encode one class (e.g. funnel as stacked frusta vs cone SDF) -> same verdicts", "no-silent-failure ledger across the runs"]
+  },
+
+  "leave_open_for_test": ["which class the truth belongs to (that IS the test)", "plunge/azimuth of elongate classes", "presence of footwall injection", "ore-shell proportions"],
+  "honesty_flags": ["Synthetic verdicts characterise the METHOD under the stated noise/physics, not any real deposit.", "EM rung-1 uses plate/1-D approximations - state the operator and its validation gate before any verdict (the Gabbs/GERDA lesson).", "Petrophysical ranges are literature-generic, not deposit-calibrated - fine for synthetic, flag if ever transferred to a field case."]
+}

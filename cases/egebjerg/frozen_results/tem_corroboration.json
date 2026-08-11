@@ -1,0 +1,12 @@
+{
+  "over thick-Quaternary (hit) wells": {
+    "n": 5386,
+    "slope_late_median": -0.5260319883463115,
+    "slope_full_median": -0.35817999151505997
+  },
+  "over thin-Quaternary (no-hit) wells": {
+    "n": 702,
+    "slope_late_median": -0.5038637442306845,
+    "slope_full_median": -0.4850107182785843
+  }
+}

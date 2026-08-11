@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Woodleigh impact structure — object + prior spec for a 3-D object prior + gravity/magnetic falsification",
+    "scope": "One buried structure, THREE competing crater geometries (diameter/ring count genuinely disputed). Shared object vocabulary; each hypothesis is a configuration + prior weight.",
+    "purpose": "Starting object priors for sketch -> 3-D object prior -> prior-predictive gravity/magnetics -> calibrated falsification (SD + OD), in the vein of the TKC/DO-27 package.",
+    "setting": "Southern Carnarvon Basin, Western Australia; buried beneath 50-600 m of Jurassic-Tertiary cover. Late Devonian (364 +/- 8 Ma). The central uplift is drilled (Woodleigh-1); the OUTER extent is inferred from geophysics only -> that is exactly what the test adjudicates.",
+    "coordinate_frame": {
+      "origin": "surface projection of the structure centre (Woodleigh-1 area); approx 26.05 S, 114.66 E (CONFIRM exact centroid)",
+      "axes": "x = radial distance E (km), z = depth positive DOWN (km); z=0 at present surface",
+      "section": "vertical DIAMETER section through the centre; half-width 60 km, depth 8 km; structure is ~axisymmetric",
+      "note": "gravity/magnetic pattern is concentric -> model as radial rings; the section is one diameter across."
+    },
+    "units": {"length": "km", "density": "g/cc", "susceptibility": "SI", "gravity": "mGal", "angle": "deg"},
+    "distribution_keys": {"U": "uniform(min,max)", "LU": "log-uniform(min,max)", "N": "normal(mean,sd)"},
+    "provenance": [
+      "Iasky, Mory & Blundell 2001, GSWA Report 79: geophysical interpretation of Woodleigh (gravity/magnetic model, densities)",
+      "Mory, Iasky, Glikson & Pirajno 2000, EPSL 177: 'a new 120 km diameter impact structure' (the large-diameter hypothesis)",
+      "Reimold & Koeberl and others: smaller-diameter (~60 km) counter-interpretations",
+      "Physical properties: GSWA Report 79 measured/assumed densities (refine against Woodleigh-1 logs)"
+    ]
+  },
+
+  "shared_objects": {
+    "cover": {
+      "type": "layer",
+      "role": "post-impact burial: Cretaceous-Tertiary (+ Jurassic lacustrine near centre)",
+      "z_top": 0.0,
+      "z_bottom": {"dist": "U", "min": 0.05, "max": 0.6, "note": "50 m (E) to ~600 m; up to 400 m Jurassic near centre; controls the DC level, not the rings"},
+      "density": {"dist": "N", "mean": 2.10, "sd": 0.08, "note": "Cretaceous-Tertiary ~2.10; Jurassic ~2.40"}
+    },
+    "basin_sediments": {
+      "type": "layered_host",
+      "role": "Palaeozoic Carnarvon Basin section (Tumblagooda Sst, Dirk Hartog carbonates, Kopke Sst, Woodleigh Fm)",
+      "z_range_km": [0.4, 5.0],
+      "density": {"dist": "N", "mean": 2.45, "sd": 0.12, "note": "Tumblagooda 2.37, Woodleigh Fm 2.35, Kopke 2.40, Dirk Hartog carbonate 2.70"}
+    },
+    "central_uplift": {
+      "type": "basement_dome",
+      "role": "uplifted dense Precambrian crystalline basement — the CENTRAL GRAVITY HIGH",
+      "diameter": {"dist": "N", "mean": 22, "sd": 4, "note": "~20-25 km; drilled at Woodleigh-1"},
+      "apex_depth": {"dist": "U", "min": 0.4, "max": 1.5, "note": "structural culmination near base of cover"},
+      "density": {"dist": "N", "mean": 2.67, "sd": 0.03, "note": "normal crystalline basement"},
+      "susceptibility": {"dist": "LU", "min": 0.001, "max": 0.02}
+    },
+    "shock_core": {
+      "type": "inner_core",
+      "role": "shock-reduced low-density granite core WITHIN the central uplift (a relative gravity low on the high)",
+      "diameter": {"dist": "U", "min": 2, "max": 10, "note": "2 km at shallowest, ~10 km by 2.5 km depth"},
+      "density": {"dist": "N", "mean": 2.52, "sd": 0.04, "note": "shock-reduced vs 2.67 normal -> the subtle central low"},
+      "susceptibility": {"dist": "LU", "min": 0.0005, "max": 0.01, "note": "impact melt/shock can lower or scatter magnetisation"}
+    },
+    "annular_trough": {
+      "type": "ring_syncline",
+      "role": "down-faulted, brecciated collar of low-density rock + thickened low-density fill — the ANNULAR GRAVITY LOW",
+      "inner_radius": {"dist": "U", "min": 8, "max": 15},
+      "outer_radius": {"dist": "U", "min": 18, "max": 60, "note": "OVERRIDDEN per hypothesis — this radius sets the diameter"},
+      "density_contrast": {"dist": "N", "mean": -0.12, "sd": 0.05, "note": "fractured/porous -> negative vs host"}
+    },
+    "outer_ring": {
+      "type": "ring_ridge",
+      "role": "outer circular gravity RIDGE (uplifted/denser annulus) — present only in large-diameter hypotheses",
+      "radius": {"dist": "U", "min": 30, "max": 35},
+      "density_contrast": {"dist": "N", "mean": 0.08, "sd": 0.04},
+      "existence_probability": 0.4
+    },
+    "magnetic_source": {
+      "type": "central_source",
+      "role": "subtle central magnetic anomaly (impact melt / uplifted magnetic basement) — LOW amplitude",
+      "radius": {"dist": "U", "min": 5, "max": 15},
+      "amplitude_nT": {"dist": "N", "mean": 130, "sd": 60, "note": "arcuate ~130 nT E margin; broad ~10 nT central -> magnetics is a weak, secondary discriminant"},
+      "susceptibility": {"dist": "LU", "min": 0.002, "max": 0.03}
+    }
+  },
+
+  "hypotheses": {
+    "H1_small_40km": {
+      "label": "Small complex crater (~40 km)",
+      "prior_weight": 0.30,
+      "objects_on": ["cover","basin_sediments","central_uplift","shock_core","annular_trough","magnetic_source"],
+      "overrides": {
+        "annular_trough.outer_radius": {"dist": "U", "min": 18, "max": 22, "note": "single annular low; rim ~40 km diameter"},
+        "outer_ring.existence_probability": 0.0
+      },
+      "gravity_prediction": "central high + ONE surrounding annular low; NO features beyond ~20 km radius",
+      "status": "smaller-diameter interpretation; the conservative reading of the gravity"
+    },
+    "H2_peakring_70km": {
+      "label": "Peak-ring crater (~60-70 km)",
+      "prior_weight": 0.30,
+      "objects_on": ["cover","basin_sediments","central_uplift","shock_core","annular_trough","outer_ring","magnetic_source"],
+      "overrides": {
+        "central_uplift.diameter": {"dist": "N", "mean": 22, "sd": 3},
+        "annular_trough.outer_radius": {"dist": "U", "min": 30, "max": 35, "note": "rim ~60-70 km diameter"},
+        "outer_ring.radius": {"dist": "U", "min": 17, "max": 20, "note": "a PEAK RING inside the annular low"},
+        "outer_ring.existence_probability": 0.7
+      },
+      "gravity_prediction": "central high + a secondary ring high (peak ring) + annular low to ~35 km radius",
+      "status": "Reimold & Koeberl-style intermediate diameter"
+    },
+    "H3_multiring_120km": {
+      "label": "Multiring basin (~120 km) — Mory et al. 2000",
+      "prior_weight": 0.40,
+      "objects_on": ["cover","basin_sediments","central_uplift","shock_core","annular_trough","outer_ring","magnetic_source"],
+      "overrides": {
+        "annular_trough.inner_radius": {"dist": "U", "min": 8, "max": 12, "note": "inner trough ~10 km radius"},
+        "annular_trough.outer_radius": {"dist": "U", "min": 55, "max": 60, "note": "outermost annular low to crater rim ~60 km radius -> ~120 km diameter"},
+        "outer_ring.radius": {"dist": "U", "min": 30, "max": 35, "note": "OUTER circular gravity ridge at 30-35 km — the key large-diameter evidence"},
+        "outer_ring.existence_probability": 0.95
+      },
+      "gravity_prediction": "central peak + inner trough (~10 km) + inner ridge (~12 km) + OUTER ridge (30-35 km) + outermost low to ~60 km",
+      "status": "FAVOURED by Mory et al.'s gravity/magnetic reading; the large-diameter claim the test can confirm or falsify"
+    }
+  },
+
+  "the_test_idea": {
+    "primary_data": "GRAVITY — the concentric ring pattern is the discriminator (central high on a saucer low; disputed outer rings). Magnetics is low-amplitude, a weak secondary constraint.",
+    "forward": "point-mass / prism per cell for gz on the real station grid; point-dipole for TMI (induced)",
+    "falsification": "SD (robust Mahalanobis in the prior PCA subspace, empirically calibrated) + OD (orthogonal / reconstruction distance) — reuse the TKC fals_core",
+    "what_the_data_adjudicates": "the DIAMETER: does the observed gravity REQUIRE the outer ridge at 30-35 km and the low to 60 km (H3), or only the inner structure (H1/H2)? The mapped orthogonal residual shows where each prior fails at radius.",
+    "why_a_real_test": "the central uplift is drilled but the outer extent is geophysics-only and genuinely disputed in the literature -> a calibrated falsification is a real contribution, not a demo"
+  },
+
+  "data_sources": {
+    "magnetics": "MAGIX — Magnetic Anomaly Grids of Western Australia (direct download): https://magix.dmirs.wa.gov.au/datasets/magnetic-anomaly-grids ; files at https://geodownloads.dmp.wa.gov.au/downloads/geophysics/",
+    "gravity": "GSWA regional gravity data (direct download) via wa.gov.au Geological Survey of WA; and Geoscience Australia national gravity grid",
+    "national": "Geoscience Australia — Magnetic Anomaly Map of Australia 7th ed 2020 (enhanced products) + national gravity, eCat / web services",
+    "interpretation": "GSWA Report 79 (Iasky, Mory & Blundell 2001) — open PDF: library.dbca.wa.gov.au/Journals/080325/080325-79.pdf"
+  },
+
+  "caveats": [
+    "Densities are GSWA Report 79 values; refine against Woodleigh-1 wireline logs before the likelihood step.",
+    "Magnetics is weak (~10-130 nT) and partly remanent/arcuate -> treat as a secondary discriminant; gravity carries the diameter signal.",
+    "Cover thickness varies 50-600 m and sets the DC/regional field -> pin it as an annotation-level prior, remove a regional trend before testing.",
+    "Structure is only approximately axisymmetric; real ring segments are arcuate (e.g. the eastern magnetic arc) -> allow azimuthal breaks when going 3-D.",
+    "prior_weights lean to H3 because it is the published gravity interpretation, but that is exactly the disputed claim — reset and let the test speak."
+  ]
+}

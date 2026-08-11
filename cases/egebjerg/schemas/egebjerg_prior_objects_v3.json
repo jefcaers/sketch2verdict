@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "title": "Egebjerg buried-valley conceptual model v3 \u2014 dense pervasive network (revised after v2 falsification)",
+    "supersedes": "egebjerg_prior_objects_v2.json",
+    "why_v3": "v2 (one deep trunk + sparse shallow secondaries) was falsified by the SkyTEM sections and is too sparse/shallow: observed base-of-fill median +16 m vs v2 +46 m; window-fraction 0.14 vs 0.02. v3 encodes PERVASIVE, moderately-deep incision: a network of ~13 valleys, deeper secondaries, dominant NW-SE & NE-SW trends plus the E-W trunk. Falsification is geometry-driven and robust (sensitivity-verified; not a resistivity artifact \u2014 PREQ re-anchored 6-16 ohm-m separately).",
+    "frame": {
+      "crs": "UTM32/EUREF89",
+      "x_m": [
+        549000,
+        561000
+      ],
+      "y_m": [
+        6194000,
+        6204000
+      ],
+      "terrain_m": [
+        50,
+        100
+      ],
+      "depth_convention": "elevation m DVR90; also m below terrain"
+    },
+    "tem_control_lines_easting_m": [
+      554800,
+      555600,
+      557200
+    ],
+    "section_valley_counts": {
+      "line_a_554800": 2,
+      "line_b_555600": 4,
+      "line_c_557200": 3,
+      "note": "consistency target; sketch drawn from concept, not traced (guardrail)"
+    },
+    "provenance_scheme": "DATA-CONSTRAINED (TEM sections / deep wells) vs INTERPRETIVE (geologist reading, tested).",
+    "quantitative_targets": {
+      "trunk_floor_m": [
+        -263,
+        -215
+      ],
+      "secondary_floor_m": [
+        -100,
+        -40
+      ],
+      "width_m": [
+        300,
+        1600
+      ],
+      "orientations": "dominant NW-SE and NE-SW + E-W trunk",
+      "gradient": "west-deep / east-shallow maintained"
+    }
+  },
+  "background": {
+    "pre_quaternary_surface": {
+      "provenance": "DATA-CONSTRAINED",
+      "depth_below_terrain_m": [
+        35,
+        50
+      ],
+      "note": "between valleys; unchanged"
+    },
+    "pervasive_incision": {
+      "provenance": "DATA-CONSTRAINED (robust, sensitivity-verified)",
+      "statement": "much of the domain is incised (broad intermediate-depth mass), NOT a flat background with isolated cuts.",
+      "effect_size": "model deep-tail ~+22 m vs observed -52 m (~70 m gap); model window-fraction 0.03 vs observed 0.14 (~4x). Direction holds at all LCI blur 0-80 m and all fill/window thresholds."
+    },
+    "west_deep_east_shallow": {
+      "provenance": "DATA-CONSTRAINED",
+      "rule": "max incision decreases eastward; east floors only -30 to -80 m."
+    }
+  },
+  "valleys": [
+    {
+      "id": "trunk",
+      "provenance": "DATA-CONSTRAINED",
+      "role": "deep E\u2013W trunk (kept from v2)",
+      "centreline": {
+        "start_xy_m": [
+          550000,
+          6202000
+        ],
+        "end_xy_m": [
+          556800,
+          6202000
+        ],
+        "azimuth_deg": 90
+      },
+      "half_width_m": 650,
+      "floor_elev_m_DVR90": -260,
+      "incision_below_preQ_m": 289,
+      "generation_index": "g?"
+    },
+    {
+      "id": "south",
+      "provenance": "DATA-CONSTRAINED",
+      "role": "southern W\u2013E valley (deep-well lineament, N\u22486,196,500)",
+      "centreline": {
+        "start_xy_m": [
+          549500,
+          6196600
+        ],
+        "end_xy_m": [
+          556500,
+          6196400
+        ],
+        "azimuth_deg": 92
+      },
+      "half_width_m": 450,
+      "floor_elev_m_DVR90": -72,
+      "incision_below_preQ_m": 102,
+      "generation_index": "g?"
+    },
+    {
+      "id": "nw1",
+      "provenance": "INTERPRETIVE",
+      "role": "NW\u2013SE valley (west, deep)",
+      "centreline": {
+        "start_xy_m": [
+          550000,
+          6204000
+        ],
+        "end_xy_m": [
+          552800,
+          6199400
+        ],
+        "azimuth_deg": 149
+      },
+      "half_width_m": 520,
+      "floor_elev_m_DVR90": -95,
+      "incision_below_preQ_m": 128,
+      "generation_index": "g?"
+    },
+    {
+      "id": "nw2",
+      "provenance": "INTERPRETIVE",
+      "role": "NW\u2013SE valley",
+      "centreline": {
+        "start_xy_m": [
+          552400,
+          6203600
+        ],
+        "end_xy_m": [
+          555400,
+          6198400
+        ],
+        "azimuth_deg": 150
+      },
+      "half_width_m": 470,
+      "floor_elev_m_DVR90": -80,
+      "incision_below_preQ_m": 108,
+      "generation_index": "g?"
+    },
+    {
+      "id": "nw3",
+      "provenance": "INTERPRETIVE",
+      "role": "NW\u2013SE valley",
+      "centreline": {
+        "start_xy_m": [
+          554600,
+          6204000
+        ],
+        "end_xy_m": [
+          557600,
+          6199000
+        ],
+        "azimuth_deg": 149
+      },
+      "half_width_m": 420,
+      "floor_elev_m_DVR90": -60,
+      "incision_below_preQ_m": 83,
+      "generation_index": "g?"
+    },
+    {
+      "id": "nw4",
+      "provenance": "INTERPRETIVE",
+      "role": "NW\u2013SE valley (east, shallow)",
+      "centreline": {
+        "start_xy_m": [
+          557000,
+          6203600
+        ],
+        "end_xy_m": [
+          559900,
+          6199400
+        ],
+        "azimuth_deg": 145
+      },
+      "half_width_m": 320,
+      "floor_elev_m_DVR90": -45,
+      "incision_below_preQ_m": 63,
+      "generation_index": "g?"
+    },
+    {
+      "id": "ne1",
+      "provenance": "INTERPRETIVE",
+      "role": "NE\u2013SW valley (west, deep)",
+      "centreline": {
+        "start_xy_m": [
+          549500,
+          6198000
+        ],
+        "end_xy_m": [
+          552600,
+          6202600
+        ],
+        "azimuth_deg": 34
+      },
+      "half_width_m": 520,
+      "floor_elev_m_DVR90": -90,
+      "incision_below_preQ_m": 124,
+      "generation_index": "g?"
+    },
+    {
+      "id": "ne2",
+      "provenance": "INTERPRETIVE",
+      "role": "NE\u2013SW valley",
+      "centreline": {
+        "start_xy_m": [
+          551400,
+          6195400
+        ],
+        "end_xy_m": [
+          554600,
+          6200200
+        ],
+        "azimuth_deg": 34
+      },
+      "half_width_m": 470,
+      "floor_elev_m_DVR90": -82,
+      "incision_below_preQ_m": 112,
+      "generation_index": "g?"
+    },
+    {
+      "id": "ne3",
+      "provenance": "INTERPRETIVE",
+      "role": "NE\u2013SW valley",
+      "centreline": {
+        "start_xy_m": [
+          553800,
+          6195000
+        ],
+        "end_xy_m": [
+          557000,
+          6199600
+        ],
+        "azimuth_deg": 35
+      },
+      "half_width_m": 420,
+      "floor_elev_m_DVR90": -62,
+      "incision_below_preQ_m": 87,
+      "generation_index": "g?"
+    },
+    {
+      "id": "ne4",
+      "provenance": "INTERPRETIVE",
+      "role": "NE\u2013SW valley",
+      "centreline": {
+        "start_xy_m": [
+          556400,
+          6195400
+        ],
+        "end_xy_m": [
+          559400,
+          6200000
+        ],
+        "azimuth_deg": 33
+      },
+      "half_width_m": 360,
+      "floor_elev_m_DVR90": -52,
+      "incision_below_preQ_m": 71,
+      "generation_index": "g?"
+    },
+    {
+      "id": "ne5",
+      "provenance": "INTERPRETIVE",
+      "role": "NE\u2013SW valley (east, shallow)",
+      "centreline": {
+        "start_xy_m": [
+          558400,
+          6196000
+        ],
+        "end_xy_m": [
+          560600,
+          6200200
+        ],
+        "azimuth_deg": 28
+      },
+      "half_width_m": 320,
+      "floor_elev_m_DVR90": -44,
+      "incision_below_preQ_m": 60,
+      "generation_index": "g?"
+    },
+    {
+      "id": "s1",
+      "provenance": "INTERPRETIVE",
+      "role": "short NW\u2013SE segment (south)",
+      "centreline": {
+        "start_xy_m": [
+          552000,
+          6197200
+        ],
+        "end_xy_m": [
+          553900,
+          6194800
+        ],
+        "azimuth_deg": 142
+      },
+      "half_width_m": 300,
+      "floor_elev_m_DVR90": -66,
+      "incision_below_preQ_m": 96,
+      "generation_index": "g?"
+    },
+    {
+      "id": "s2",
+      "provenance": "INTERPRETIVE",
+      "role": "short NE\u2013SW segment (NE)",
+      "centreline": {
+        "start_xy_m": [
+          555600,
+          6201400
+        ],
+        "end_xy_m": [
+          557900,
+          6203400
+        ],
+        "azimuth_deg": 49
+      },
+      "half_width_m": 300,
+      "floor_elev_m_DVR90": -55,
+      "incision_below_preQ_m": 77,
+      "generation_index": "g?"
+    }
+  ],
+  "leave_open_for_test": [
+    "Connectivity / junctions.",
+    "Fill lithology (sandy vs clay/till).",
+    "Azimuths/positions of individual secondaries beyond the constrained trunk + southern valley.",
+    "Generation count & cross-cutting order \u2014 but SEE critical_note."
+  ],
+  "critical_note_generation_count": "H1 (single generation) and H2 (multi-generation) produce IDENTICAL valley-floor geometry; they differ only in fill and cross-cutting. No floor-geometry observable (sections, 3-D floor surfaces) can separate them. To make generation count FALSIFIABLE, generations must differ in something SkyTEM can see: (a) cross-cutting that STACKS resistive windows at different depths in the same location, or (b) DISTINCT fill resistivity per generation (older = more consolidated/resistive). Otherwise H1 vs H2 is UNDERDETERMINED by current data and should be reported as such, not tested.",
+  "honesty_flags": [
+    "Deepest floors (~ -260 m) are near the SkyTEM depth-of-investigation: treat as \"at least -260 m\" (a lower bound).",
+    "The binary survives/FALSIFIED label is N-fragile (SD/OD saturates at the 1/(N+1) floor): when testing v3, run N>=100 or report effect size \u2014 trust the ~70 m / 4x gap, not the p-value label."
+  ],
+  "generative_prior_notes": {
+    "how_to_sample": "Fix trunk (az 90+-20, floor -263..-215, terminate before E 557.2) and southern W-E valley (data-constrained). Sample the ~11 secondaries from NW-SE and NE-SW orientation families with floors -40..-100 (deeper in the west), widths 300-1600 m, positions from a pervasive spatial intensity (much of the domain incised). Background pre-Q 35-50 m below terrain between valleys."
+  }
+}

@@ -1,0 +1,31 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# --- Raw / large data (NOT redistributed; see DATA.md) ---
+data/
+*.mdb
+*.backup
+*.tif
+*.tiff
+*.h5
+*.hdf5
+
+# --- Regenerable numerical caches & heavy artifacts ---
+*.npy
+*.npz
+*.parquet
+
+# --- Rendered figure / sketch outputs (regenerate from scripts) ---
+*.svg
+*.png
+*.pdf
+!paper/*.pdf          # keep the reference manuscript PDF
+
+# --- OS / editor cruft ---
+.DS_Store
+*.swp

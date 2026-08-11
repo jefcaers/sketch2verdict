@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "title": "Impact-crater scene grammar — SINGLE elicited prior with two central-zone readings (final, for the sketch-to-falsification paper)",
+    "note": "The LLM schema surfaced the central-zone question as an open question; the geologist, informed by crater phenomenology (Pilkington & Grieve 1992: terrestrial craters characteristically show gravity LOWS; central highs only where dense uplift dominates), carried BOTH readings into the ORIGINAL prior with equal weight. The falsification test adjudicates between them. No revision loop in this paper (companion paper).",
+    "coordinate_frame": {"axes": "x = radial (km), z = depth down (km)", "origin": "structure centre", "section": "diameter, half-width 60 km, depth 6 km, axisymmetric"},
+    "distribution_keys": {"U": "uniform(min,max)", "N": "normal(mean,sd)"},
+    "provenance_flags": ["annotation", "assumption", "literature", "elicited_alternative"]
+  },
+  "objects": [
+    {"id": "cover", "geometry": "slab", "role": "post-impact burial",
+     "parameters": {"z_bottom_km": {"dist": "U", "min": 1.0, "max": 2.0, "source": "annotation"}},
+     "properties": {"density_gcc": {"dist": "N", "mean": 2.25, "sd": 0.08, "source": "literature"}}},
+    {"id": "target", "geometry": "layered_host", "role": "pre/syn-impact target",
+     "properties": {"density_gcc": {"dist": "N", "mean": 2.45, "sd": 0.10, "source": "literature (per-case: use measured logs, e.g. GSWA Report 79)"}}},
+    {"id": "basement", "geometry": "below_surface", "role": "crystalline basement half-space",
+     "parameters": {"top_km": {"dist": "N", "mean": 4.5, "sd": 0.3, "source": "assumption"}},
+     "properties": {"density_gcc": {"dist": "N", "mean": 2.67, "sd": 0.04, "source": "literature"}}},
+    {"id": "central_zone", "geometry": "vcone", "role": "central structural zone — TWO elicited readings (see hypotheses)",
+     "parameters": {"apex_depth_km": {"dist": "U", "min": 1.2, "max": 2.2, "source": "annotation"},
+                    "radius_km": {"dist": "U", "min": 10, "max": 14, "source": "annotation"}},
+     "properties": {"density_gcc": {"note": "SET PER HYPOTHESIS — this is the elicited alternative"}}},
+    {"id": "breccia_ring", "geometry": "torus", "role": "annular low-density collar; radius sets diameter",
+     "parameters": {"radius_km": {"dist": "U", "min": 25, "max": 33, "source": "annotation (per-case diameter families override)"},
+                    "tube_km": {"dist": "U", "min": 4, "max": 6, "source": "assumption"},
+                    "depth_km": {"dist": "U", "min": 2.5, "max": 3.5, "source": "assumption"}},
+     "properties": {"density_gcc": {"dist": "N", "mean": 2.30, "sd": 0.05, "source": "assumption"}}}
+  ],
+  "hypotheses": {
+    "A_dense_uplift": {
+      "label": "Central zone = uplifted dense basement (central gravity HIGH)",
+      "prior_weight": 0.5,
+      "overrides": {"central_zone.density_gcc": {"dist": "N", "mean": 2.67, "sd": 0.04,
+        "source": "elicited_alternative: classic dense central-uplift reading"}},
+      "variant_crystalline_target": {"central_shock_core": {"radius_km": {"dist": "U", "min": 4, "max": 9},
+        "density_gcc": {"dist": "N", "mean": 2.52, "sd": 0.04,
+        "source": "literature: shock-reduced granite (drilled at Woodleigh; GSWA Report 79)"}}}
+    },
+    "B_breccia_column": {
+      "label": "Central zone = brecciated low-density fill (central gravity LOW)",
+      "prior_weight": 0.5,
+      "overrides": {"central_zone.density_gcc": {"dist": "N", "mean": 2.32, "sd": 0.06,
+        "source": "elicited_alternative: Pilkington & Grieve 1992 — craters characteristically show gravity lows; expected for sedimentary/marine targets"}}
+    }
+  },
+  "topological_constraints": [
+    {"rule": "covers", "upper": "cover", "lower": "all", "source": "sketch"},
+    {"rule": "rooted_in", "inner": "central_zone", "outer": "basement", "source": "sketch"},
+    {"rule": "annular_about", "object": "breccia_ring", "centre": "central_zone", "source": "sketch"},
+    {"rule": "density_order_under_B", "constraint": "central_zone < target (hypothesis B only)", "source": "elicited_alternative"}
+  ],
+  "younging_order_oldest_first": ["basement", "target", "central_zone", "breccia_ring", "cover"],
+  "verdicts_from_open_GA_gravity": {
+    "note": "per-hypothesis SD/OD at alpha=0.025, empirical calibration, n=60",
+    "tookoonooka": {"A_dense_uplift": "FALSIFIED on OD (p=0.016; SD inlier 0.754)",
+                    "B_breccia_column": "survives (OD p=0.098; SD inlier 0.656)"},
+    "woodleigh": {"A_dense_uplift_crystalline_variant_measured_densities": "survives marginally (OD p=0.066; SD 0.164)",
+                  "note": "generic demo-density A falsified (OD p=0.016); NE regional limb flagged"}
+  },
+  "open_questions_for_geologist": [
+    "Diameter families per case (Woodleigh 40/70/120) — the designed follow-on adjudication",
+    "Breccia column through the uplift vs low-density crater-fill lens above a dense uplift (gravity-ambiguous; seismic separates)",
+    "Azimuthal asymmetry (arcuate ring segments) beyond the axisymmetric first pass"
+  ]
+}

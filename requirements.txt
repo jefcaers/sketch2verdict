@@ -1,0 +1,15 @@
+# Core scientific stack used across all three cases.
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pillow>=9.5
+
+# Case 1 (crater): reads observed complete-Bouguer-anomaly GeoTIFFs.
+rasterio>=1.3
+
+# Case 2 (Egebjerg): 1-D SkyTEM/TDEM forward operator.
+empymod>=2.2
+
+# The hand-sketch generators emit SVG directly (no extra dependency).
+# They expect the "Architects Daughter" font (Google Fonts) to be installed;
+# see README (Sketches) for the font path the scripts reference.
