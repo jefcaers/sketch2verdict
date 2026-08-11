@@ -52,20 +52,3 @@ The card is opened only after the primary Stage-1 verdicts are recorded.
 Synthetic verdicts characterise the METHOD under these declared operators/noise, not any real
 deposit. EM proxy is crude by design and identical across truth/prior (fidelity differs).
 Petrophysics literature-generic. Feature list frozen here; any addition = amendment with rerun.
-
-## AMENDMENT A1 (2026-07-28) — author revision of three class priors; full rerun
-
-Author review of the 3-D prior realizations requested geometric corrections, applied to the
-samplers and rerun through every stage (the amendment rule in action):
-- **H1 sill:** massive base sheet shrunk to a subordinate body inside the sill footprint
-  (fraction U(0.35, 0.6) of the sill semi-axes, was 0.8); disseminated zone changed from a
-  one-layer sheet to a contained ellipsoidal lens. The gabbro sill is now the dominant object.
-- **H2 tube:** cross-section made near-circular (b = a·U(0.75, 1.0), was independent b);
-  floor arc sheet replaced by an elongate massive ellipsoid resting on the tube floor,
-  contained in the tube (ore excess mass ~5–20 Mt).
-- **H4 funnel:** nested ore shells re-centred into the lower funnel (z = base − 0.3·height)
-  with radii capped at 0.35 of the local funnel radius, so the ore body lies inside the cone.
-- H3, H5 unchanged. Truth card unchanged (H5; hash still valid). Channels, operators, noise,
-  α, N, seed families unchanged. v1 samplers preserved as `nicu_samplers_v1.py`.
-Rerun: Stage 0, Stage 1 primary, truth rotation, negative control. Post-A1 results supersede
-the originals; original result files retained in the repository history.

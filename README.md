@@ -48,8 +48,8 @@ cases/
     schemas/                  impact_scene_grammar.json + prior-object schemas
   egebjerg/                 Case: Egebjerg buried valleys (Denmark)
     code/                     valley-grammar sampler; borehole rung; SkyTEM forward + rungs; calibration
-    schemas/                  prior-object vintages v1..v4; resistivity prior; SkyTEM system; confusion matrix
-    frozen_results/           verdict / calibration / corroboration cards (the numbers behind the tables)
+    schemas/                  prior objects (converged); resistivity prior; SkyTEM system; confusion matrix
+    frozen_results/           borehole & TEM verdicts, calibration, corroboration (the numbers behind the tables)
   nicu/                     Case: Ni-Cu magmatic sulphide (sealed-truth synthetic)
     code/                     object samplers; gravity/mag/EM forwards; Stage 0; Stage 1 + truth rotation
     schemas/                  nicu_prior_objects.json + truth_card_SEALED.json

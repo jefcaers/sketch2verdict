@@ -1,38 +1,6 @@
 {
   "meta": {
-    "title": "Egebjerg buried-valley conceptual model v4 \u2014 bracket midpoint: many moderate valleys",
-    "supersedes": "egebjerg_prior_objects_v3.json",
-    "why_v4": "The loop is bracketing the answer. v2 (4 valleys, sparse/deep-trunk-only) undershot: deep-tail p10 base-of-fill +21 m, window-frac 0.02. v3 (13 valleys, deep secondaries) overshot depth (-198 m) while still under-producing windows (0.08). Targets (observed): deep-tail ~ -52 m, window-frac ~0.14, base-of-fill median ~ +16 m. v4 = precise correction: MORE MODERATE valleys, FEWER/NARROWER deep ones. Petrophysics (PREQ 6-16 ohm-m) fixed separately.",
-    "bracket_table": {
-      "deep_tail_p10_m": {
-        "v2": 21,
-        "v3": -198,
-        "v4_target": -52,
-        "observed": -52
-      },
-      "window_fraction": {
-        "v2": 0.02,
-        "v3": 0.08,
-        "v4_target": 0.14,
-        "observed": 0.14
-      },
-      "base_of_fill_median_m": {
-        "v2": 47,
-        "v3": 35,
-        "v4_target": 16,
-        "observed": 16
-      },
-      "valley_count": {
-        "v2": 4,
-        "v3": 13,
-        "v4": 15
-      }
-    },
-    "dial_backs": {
-      "1_shallower_secondaries": "incision 40-70 m below pre-Q (v3: 60-128); floors ~ -25 to -37 m. DATA-CONSTRAINED (bracketing).",
-      "2_narrower_trunk": "half-width 350 m in [300,400] (v3: 650); floor -260 kept; az 90; terminates before E 557.2 km; remains the ONLY very-deep valley. DATA-CONSTRAINED."
-    },
-    "density_rule": "Window shortfall (0.08 vs 0.14) -> keep ~10-15 valleys, domain pervasively incised. If shallower secondaries drop window-frac, remedy = MORE valleys or SANDIER FILL, never deeper ones. Resolve the two channels as: many moderate valleys, not few deep ones.",
+    "title": "Egebjerg buried-valley conceptual model (converged prior)",
     "frame": {
       "crs": "UTM32/EUREF89",
       "x_m": [
@@ -55,7 +23,7 @@
       557200
     ],
     "provenance_scheme": "DATA-CONSTRAINED (TEM sections / wells / bracketing) vs INTERPRETIVE.",
-    "reconciliation_note": "With incision capped at 40-70 m and pre-Q at 35-50 m below terrain, eastern secondary floors land ~ -31 to -33 m (inside the kept east range -30..-60); western secondary floors land ~ -25 to -37 m in ELEVATION because western terrain/pre-Q sit higher. West-deep is carried by the trunk (the only very-deep valley, in the west) and by the westward incision maximum, not by secondary floor elevations."
+    "note": "The prior objects, ranges, and provenance flags used for the Egebjerg case."
   },
   "background": {
     "pre_quaternary_surface": {
@@ -79,7 +47,7 @@
     {
       "id": "trunk",
       "provenance": "DATA-CONSTRAINED",
-      "role": "deep E\u2013W trunk \u2014 NARROWED (the only very-deep valley)",
+      "role": "deep E–W trunk — NARROWED (the only very-deep valley)",
       "centreline": {
         "start_xy_m": [
           550000,
@@ -99,7 +67,7 @@
     {
       "id": "south",
       "provenance": "DATA-CONSTRAINED",
-      "role": "southern W\u2013E valley (deep-well lineament, N\u22486,196,500)",
+      "role": "southern W–E valley (deep-well lineament, N≈6,196,500)",
       "centreline": {
         "start_xy_m": [
           549500,
@@ -119,7 +87,7 @@
     {
       "id": "nw1",
       "provenance": "INTERPRETIVE",
-      "role": "NW\u2013SE valley (west)",
+      "role": "NW–SE valley (west)",
       "centreline": {
         "start_xy_m": [
           550000,
@@ -139,7 +107,7 @@
     {
       "id": "nw2",
       "provenance": "INTERPRETIVE",
-      "role": "NW\u2013SE valley",
+      "role": "NW–SE valley",
       "centreline": {
         "start_xy_m": [
           552400,
@@ -159,7 +127,7 @@
     {
       "id": "nw3",
       "provenance": "INTERPRETIVE",
-      "role": "NW\u2013SE valley",
+      "role": "NW–SE valley",
       "centreline": {
         "start_xy_m": [
           554600,
@@ -179,7 +147,7 @@
     {
       "id": "nw4",
       "provenance": "INTERPRETIVE",
-      "role": "NW\u2013SE valley (east)",
+      "role": "NW–SE valley (east)",
       "centreline": {
         "start_xy_m": [
           557000,
@@ -199,7 +167,7 @@
     {
       "id": "nw5",
       "provenance": "INTERPRETIVE",
-      "role": "NW\u2013SE valley (SW quadrant)",
+      "role": "NW–SE valley (SW quadrant)",
       "centreline": {
         "start_xy_m": [
           549300,
@@ -219,7 +187,7 @@
     {
       "id": "ne1",
       "provenance": "INTERPRETIVE",
-      "role": "NE\u2013SW valley (west)",
+      "role": "NE–SW valley (west)",
       "centreline": {
         "start_xy_m": [
           549500,
@@ -239,7 +207,7 @@
     {
       "id": "ne2",
       "provenance": "INTERPRETIVE",
-      "role": "NE\u2013SW valley",
+      "role": "NE–SW valley",
       "centreline": {
         "start_xy_m": [
           551400,
@@ -259,7 +227,7 @@
     {
       "id": "ne3",
       "provenance": "INTERPRETIVE",
-      "role": "NE\u2013SW valley",
+      "role": "NE–SW valley",
       "centreline": {
         "start_xy_m": [
           553800,
@@ -279,7 +247,7 @@
     {
       "id": "ne4",
       "provenance": "INTERPRETIVE",
-      "role": "NE\u2013SW valley",
+      "role": "NE–SW valley",
       "centreline": {
         "start_xy_m": [
           556400,
@@ -299,7 +267,7 @@
     {
       "id": "ne5",
       "provenance": "INTERPRETIVE",
-      "role": "NE\u2013SW valley (east)",
+      "role": "NE–SW valley (east)",
       "centreline": {
         "start_xy_m": [
           558400,
@@ -319,7 +287,7 @@
     {
       "id": "s1",
       "provenance": "INTERPRETIVE",
-      "role": "short NW\u2013SE segment (south)",
+      "role": "short NW–SE segment (south)",
       "centreline": {
         "start_xy_m": [
           552000,
@@ -339,7 +307,7 @@
     {
       "id": "s2",
       "provenance": "INTERPRETIVE",
-      "role": "short NE\u2013SW segment (NE)",
+      "role": "short NE–SW segment (NE)",
       "centreline": {
         "start_xy_m": [
           555600,
@@ -359,7 +327,7 @@
     {
       "id": "s3",
       "provenance": "INTERPRETIVE",
-      "role": "short NE\u2013SW segment (SE corner)",
+      "role": "short NE–SW segment (SE corner)",
       "centreline": {
         "start_xy_m": [
           558000,
@@ -379,14 +347,14 @@
   ],
   "leave_open_for_test": [
     "Connectivity / junctions.",
-    "Fill lithology \u2014 NOTE: the window shortfall may be a FILL-RESISTIVITY matter (not enough sandy fill to make resistive windows), not only geometry. If v4 geometry lands the deep-tail but windows stay low, the next lever is SANDIER FILL, not deeper valleys.",
+    "Fill lithology — NOTE: the window shortfall may be a FILL-RESISTIVITY matter (not enough sandy fill to make resistive windows), not only geometry. If the geometry lands the deep-tail but windows stay low, the next lever is SANDIER FILL, not deeper valleys.",
     "Azimuths/positions of individual secondaries beyond trunk + southern valley.",
-    "Generation count \u2014 see critical_note."
+    "Generation count — see critical_note."
   ],
-  "critical_note_generation_count": "STILL UNDERDETERMINED (three iterations confirm): H1 (single) and H2 (multi) produce identical valley-floor geometry; no floor-geometry observable separates them. To make generation count falsifiable, generations must differ in something SkyTEM sees: stacked resistive windows at different depths, or distinct fill resistivity per generation. Otherwise report H1 vs H2 as underdetermined by this data, not tested.",
+  "critical_note_generation_count": "STILL UNDERDETERMINED H1 (single) and H2 (multi) produce identical valley-floor geometry; no floor-geometry observable separates them. To make generation count falsifiable, generations must differ in something SkyTEM sees: stacked resistive windows at different depths, or distinct fill resistivity per generation. Otherwise report H1 vs H2 as underdetermined by this data, not tested.",
   "honesty_flags": [
     "Trunk floor (~ -260 m) is near the SkyTEM DOI: treat as \"at least -260 m\" (lower bound).",
-    "Run N >= 100 when testing v4 (floor 1/(N+1) < alpha = 0.025); trust the quantitative targets/effect sizes."
+    "Run N >= 100 when testing this prior (floor 1/(N+1) < alpha = 0.025); trust the quantitative targets/effect sizes."
   ],
   "generative_prior_notes": {
     "how_to_sample": "Fix trunk (hw U(300,400) m, floor -260..-215, az 90+-20, terminate before E 557.2) and southern valley (floor ~ -72). Sample ~13 secondaries from NW-SE / NE-SW families, incision U(40,70) m below pre-Q, widths 300-1000 m (hw 150-500), pervasive spatial intensity. Background pre-Q 35-50 m below terrain.",
