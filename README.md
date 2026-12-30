@@ -2,15 +2,15 @@
 
 Code, object schemas, and pre-registration for the paper
 
-> **From sketch to verdict: object priors and calibrated falsification of geological hypotheses**
+> **From sketch to verdict: testing geological hypotheses with object priors, forward modeling and calibrated falsification**
 > Jef Caers and Peng Li — Department of Earth and Planetary Sciences, Stanford University
-> Submitted to *Computers & Geosciences* (a preprint is in [`paper/`](paper/)).
+> Under revision for *Computers & Geosciences*. The reruns of the revision are in [`revision1/`](revision1/).
 
-A geologist's hand-drawn sketch states a hypothesis. This repository turns that
+A geologist's sketch states a hypothesis. This repository turns that
 sketch into an object-based prior distribution, forward-models the survey it
 predicts, and tests each competing hypothesis under a staged falsification
-protocol. Three cases are included: a synthetic impact crater (a worked
-example), the Egebjerg buried-valley system in Denmark (open borehole and
+protocol. Three cases are included: a buried impact crater (a worked example
+with synthetic models and observed gravity), the Egebjerg buried-valley system in Denmark (open borehole and
 airborne-electromagnetic archives), and a sealed-truth Ni-Cu magmatic-sulphide
 synthetic used to measure the protocol's own error rates.
 
@@ -27,8 +27,8 @@ comparison is staged:
   cross-validated AUC says whether a survey can tell two hypotheses apart at all
   (threshold 0.70). Screening comes *before* the data are used.
 - **Stage 1 — falsification.** Each hypothesis is scored against the observation
-  with two distances — a **score distance** (SD, robust Mahalanobis inside the
-  ensemble) and an **orthogonal distance** (OD, residual off the manifold the
+  with two distances — a **score distance** (SD, Mahalanobis inside the
+  ensemble, with the sample mean and covariance) and an **orthogonal distance** (OD, residual off the manifold the
   ensemble spans). Each becomes an empirical p-value; the hypothesis is
   falsified when `min(p_SD, p_OD) < alpha` (here `alpha = 0.025`).
 - **Stage 2 — undecidability.** When the screen finds a pair inseparable, that
@@ -43,20 +43,22 @@ level.
 ```
 method/                     shared figure style (pubstyle.py)
 cases/
-  crater/                   Case: synthetic impact crater (Tookoonooka / Woodleigh)
+  crater/                   Case: buried impact crater (Tookoonooka / Woodleigh)
     code/                     SDF object prior + gravity forward; falsification; diameter test
     schemas/                  impact_scene_grammar.json + prior-object schemas
   egebjerg/                 Case: Egebjerg buried valleys (Denmark)
     code/                     valley-grammar sampler; borehole rung; SkyTEM forward + rungs; calibration
     schemas/                  prior objects (converged); resistivity prior; SkyTEM system; confusion matrix
+    sections/                 three TEM sections digitized from Christensen (2022)
     frozen_results/           borehole & TEM verdicts, calibration, corroboration (the numbers behind the tables)
   nicu/                     Case: Ni-Cu magmatic sulphide (sealed-truth synthetic)
     code/                     object samplers; gravity/mag/EM forwards; Stage 0; Stage 1 + truth rotation
     schemas/                  nicu_prior_objects.json + truth_card_SEALED.json
+    frozen_results/           screen, verdicts, truth rotation, negative control
 figures/                    figure generators for the manuscript
-sketches/                   hand-drawn hypothesis-sketch generators (SVG)
-preregistration/            frozen Ni-Cu pre-registration
-paper/                      reference preprint PDF
+sketches/                   hypothesis-sketch generators, drawn digitally (SVG)
+preregistration/            frozen Ni-Cu and Egebjerg pre-registrations
+revision1/                  reruns with larger ensembles (results + code)
 DATA.md                     external data dependencies (not redistributed here)
 ```
 
@@ -73,9 +75,9 @@ Core stack: NumPy, SciPy, Matplotlib, Pillow. Case 1 additionally needs
 
 ## Reproducing each case
 
-The three synthetic pieces (crater, Ni-Cu) regenerate from recorded seeds with
-no external downloads. The Egebjerg case needs the open national archives listed
-in [`DATA.md`](DATA.md).
+The Ni-Cu case regenerates from recorded seeds with no external downloads. The
+crater case needs two gravity grids and the Egebjerg case needs the open national
+archives, all listed in [`DATA.md`](DATA.md).
 
 **Case 3 — Ni-Cu (fully self-contained; the fastest way to see the method run):**
 
@@ -119,7 +121,7 @@ so that the release matches exactly what was run.
 
 ## Sketches
 
-`sketches/` regenerates the hand-drawn hypothesis pages as SVG. They expect the
+`sketches/` regenerates the hypothesis pages as SVG. They expect the
 **Architects Daughter** font (available from Google Fonts); the scripts reference
 it at `/root/.fonts/ArchitectsDaughter-Regular.ttf` — point that constant at your
 installed copy. The sketches are illustrative inputs; none of the numerical
