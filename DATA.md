@@ -15,7 +15,7 @@ GeoTIFFs:
 - `woodleigh_cba.tif`
 
 These derive from the Australian national gravity compilation (Geoscience
-Australia). Place them where `cases/crater/code/falsify.py` and
+Australia), accessed on 25 July 2026. Place them where `cases/crater/code/falsify.py` and
 `woodleigh_diameter.py` expect them (see the `rasterio.open(...)` paths near the
 top of each script) and adjust the path if needed.
 
@@ -31,9 +31,12 @@ Open national archives, accessed through GEUS:
 
 The Egebjerg scripts read derived CSVs (e.g. `skytem_pos.csv`, `skytem_gates.csv`,
 `skytem_gatetimes.csv`, `egebjerg_wells.csv`, borehole/lithology CSVs) from a
-local `data/` directory. Record the exact dataset identifiers and access dates
-when you download them; the manuscript's data-availability section has a
-placeholder for this.
+local `data/` directory. The copies used in the
+paper were accessed on 26 July 2026.
+
+The three resistivity sections in `cases/egebjerg/sections/` were digitized from
+Fig. 5 of Christensen, N.B. (2022), Journal of Applied Geophysics 196, 104511,
+https://doi.org/10.1016/j.jappgeo.2021.104511 (CC BY).
 
 ## Case 3 — Ni-Cu magmatic sulphide
 
